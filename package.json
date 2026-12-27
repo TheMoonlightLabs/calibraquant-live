@@ -1,6 +1,6 @@
 {
   "name": "calibraquant-live",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Empirical quantitative forecasting, prediction-market calibration (Brier, Log-Loss, ECE), walk-forward crypto backtesting, Fractional Kelly sizing & SHA-256 compute-wager oracle receipts.",
   "type": "module",
   "bin": {
