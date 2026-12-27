@@ -1,0 +1,23 @@
+{
+  "name": "calibraquant-live",
+  "version": "0.1.0",
+  "description": "Empirical quantitative forecasting, prediction-market calibration (Brier, Log-Loss, ECE), walk-forward crypto backtesting, Fractional Kelly sizing & SHA-256 compute-wager oracle receipts.",
+  "type": "module",
+  "bin": {
+    "calibraquant": "./bin/calibraquant.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node ./bin/calibraquant.mjs --demo"
+  },
+  "keywords": [
+    "quant",
+    "forecasting",
+    "calibration",
+    "brier-score",
+    "kelly-criterion",
+    "prediction-markets",
+    "backtesting"
+  ],
+  "license": "MIT"
+}
