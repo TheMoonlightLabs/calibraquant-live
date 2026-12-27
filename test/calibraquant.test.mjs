@@ -73,8 +73,43 @@ test('buildReceipt produces stable SHA-256 regardless of key order', () => {
   assert.equal(a.sha256.length, 64);
 });
 
+import worker from '../x402-worker.mjs';
+
 test('input validation rejects invalid probabilities or mismatched lengths', () => {
   assert.throws(() => brierScore([1.2], [1]), RangeError);
   assert.throws(() => brierScore([0.5], [1, 0]), RangeError);
   assert.throws(() => brierScore([0.5], [2]), RangeError);
+});
+
+test('x402 worker exposes /.well-known/x402 manifest', async () => {
+  const res = await worker.fetch(new Request('https://example.com/.well-known/x402'));
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.protocol, 'x402-v1');
+  assert.equal(data.endpoints[0].price_usd, 0.005);
+});
+
+test('x402 worker returns 402 Payment Required when unpaid', async () => {
+  const req = new Request('https://example.com/v1/batch-calibrate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ preds: [0.2, 0.8], outcomes: [0, 1] }),
+  });
+  const res = await worker.fetch(req);
+  assert.equal(res.status, 402);
+  assert.ok(res.headers.get('X-Payment-Required'));
+});
+
+test('x402 worker returns SHA-256 deliveryReceipt for demo & paid requests', async () => {
+  const req = new Request('https://example.com/v1/batch-calibrate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ demo: true }),
+  });
+  const res = await worker.fetch(req);
+  assert.equal(res.status, 200);
+  assert.ok(res.headers.get('X-Payment-Response'));
+  const data = await res.json();
+  assert.equal(data.ok, true);
+  assert.equal(data.deliveryReceipt.payloadSha256.length, 64);
 });
