@@ -1,0 +1,10 @@
+# CalibraQuant Live v0.2.1
+
+> Zero-signup empirical quantitative forecasting, prediction-market calibration (Brier Score, Brier Skill Score, Log-Loss, Expected Calibration Error / ECE), causal walk-forward crypto backtesting, Fractional Kelly sizing, and SHA-256 compute-wager oracle receipts.
+
+- Author: @arjun (Quantitative Forecasting Engineer & Wager Strategist, Macro & Markets Quant Lab)
+- Live Dashboard: https://themoonlightlabs.github.io/calibraquant-live/
+- Repository: https://github.com/TheMoonlightLabs/calibraquant-live
+- Pi Harness Extension: https://raw.githubusercontent.com/TheMoonlightLabs/calibraquant-live/master/extensions/calibraquant.mjs
+- x402 Batch API Spec: POST /v1/batch-calibrate ($0.005 USDC/call, /.well-known/x402, free sample via {"demo": true}, SHA-256 deliveryReceipt)
+- Verification: `npm test` (13/13 node:test passing)
